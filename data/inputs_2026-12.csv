@@ -1,0 +1,66 @@
+employee_id,type,amount,note
+IE1041,overtime,618.0,
+IE1042,overtime,663.0,
+IE1120,overtime,822.0,
+IE1094,overtime,583.0,
+IE1130,overtime,731.0,
+IE1125,overtime,775.0,
+IE1132,bonus,1200.0,
+IE1023,bonus,2500.0,
+IE1082,bonus,2400.0,
+IE1095,bonus,5300.0,
+IE1094,rsu_vest,3000.0,
+IE1076,rsu_vest,9400.0,
+IE1124,rsu_vest,13600.0,
+IE1091,rsu_vest,4700.0,
+IE1051,rsu_vest,13300.0,
+IE1079,leaver,5.0,last day 15 Dec; amount = untaken holiday days to pay
+IE1065,leaver,7.0,last day 15 Dec; amount = untaken holiday days to pay
+IE1048,salary_change,1.05,5% increase from 1 Dec
+IE1090,salary_change,1.05,5% increase from 1 Dec
+IE1074,unpaid_leave,3.0,working days
+UK1078,overtime,689.0,
+UK1030,overtime,341.0,
+UK1035,overtime,892.0,
+UK1092,overtime,483.0,
+UK1089,overtime,508.0,
+UK1069,overtime,528.0,
+UK1064,bonus,3700.0,
+UK1077,bonus,3500.0,
+UK1029,bonus,5900.0,
+UK1056,bonus,5000.0,
+UK1014,rsu_vest,12100.0,
+UK1063,rsu_vest,11000.0,
+UK1046,rsu_vest,7400.0,
+UK1001,rsu_vest,15800.0,
+UK1005,rsu_vest,9000.0,
+UK1030,leaver,7.0,last day 15 Dec; amount = untaken holiday days to pay
+UK1032,leaver,3.0,last day 15 Dec; amount = untaken holiday days to pay
+UK1047,salary_change,1.05,5% increase from 1 Dec
+UK1031,salary_change,1.05,5% increase from 1 Dec
+UK1066,unpaid_leave,3.0,working days
+NL1054,overtime,182.0,
+NL1037,overtime,483.0,
+NL1036,overtime,176.0,
+NL1024,overtime,256.0,
+NL1012,overtime,536.0,
+NL1047,overtime,877.0,
+NL1041,bonus,5000.0,
+NL1040,bonus,5500.0,
+NL1015,bonus,5100.0,
+NL1057,bonus,4100.0,
+NL1014,rsu_vest,9600.0,
+NL1055,rsu_vest,6400.0,
+NL1012,rsu_vest,9400.0,
+NL1009,rsu_vest,7900.0,
+NL1013,rsu_vest,6200.0,
+NL1016,leaver,2.0,last day 15 Dec; amount = untaken holiday days to pay
+NL1040,leaver,2.0,last day 15 Dec; amount = untaken holiday days to pay
+NL1020,salary_change,1.05,5% increase from 1 Dec
+NL1056,salary_change,1.05,5% increase from 1 Dec
+NL1048,unpaid_leave,3.0,working days
+IE1141,joiner,58000.0,"starts 1 Dec; RPN received, previous employment pay to date carried on RPN"
+IE1142,joiner,46000.0,starts 1 Dec; no PPSN yet -> emergency basis
+UK1101,joiner,41000.0,starts 1 Dec; no P45 -> 1257L M1
+NL1061,joiner,52000.0,starts 1 Dec; loonheffingskorting claimed
+IE1001,hypo_tax,0.0,tax-equalised secondee

@@ -1,0 +1,42 @@
+# United Kingdom (England, Wales rest-of-UK rates; Scottish rates out of scope), tax year 2026-27, monthly
+country: UK
+currency: GBP
+tax_year: {start: 2026-04-06, end: 2027-04-05}
+
+income_tax:
+  method: cumulative
+  default_code: 1257L
+  basic_rate: 0.20
+  higher_rate: 0.40
+  additional_rate: 0.45
+  basic_band: 37700             # taxable income band at 20%
+  additional_threshold: 125140  # taxable income above this at 45%
+  personal_allowance: 12570
+  source: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances
+
+national_insurance_class1:
+  method: per_period
+  monthly:
+    primary_threshold: 1048     # £242 a week
+    upper_earnings_limit: 4189  # £967 a week
+    secondary_threshold: 417    # £96 a week
+  employee_main_rate: 0.08
+  employee_upper_rate: 0.02
+  employer_rate: 0.15
+  source: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+
+student_loan:
+  plan_2: {annual_threshold: 29385, rate: 0.09}
+  source: https://www.gov.uk/government/publications/employer-bulletin-april-2026/april-2026-issue-of-the-employer-bulletin
+
+equity:
+  rsu_listed_shares: {paye: true, employee_nic: true, employer_nic: true, note: shares listed on a recognised exchange are readily convertible assets}
+  make_good_days_after_tax_year: 90
+  source: https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim11930
+
+pension:
+  employee_contribution: net pay arrangement (relief for income tax, not NIC)
+
+filing:
+  fps: on or before the pay date
+  payment_due: 22nd of the following month (electronic)

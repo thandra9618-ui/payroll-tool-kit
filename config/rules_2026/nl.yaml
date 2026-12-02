@@ -1,0 +1,42 @@
+# Netherlands loonheffingen 2026, employee under AOW age, monthly
+country: NL
+currency: EUR
+tax_year: {start: 2026-01-01, end: 2026-12-31}
+
+wage_tax:                       # loonbelasting + premie volksverzekeringen combined
+  brackets:
+    - {up_to: 38883, rate: 0.3575, of_which_tax: 0.0810}
+    - {up_to: 78426, rate: 0.3756, of_which_tax: 0.3756}
+    - {up_to: null,  rate: 0.4950, of_which_tax: 0.4950}
+  premium_volksverzekeringen: {aow: 0.179, anw: 0.001, wlz: 0.0965}
+  source: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
+
+credits:                        # applied by the employer when loonheffingskorting is claimed
+  algemene_heffingskorting: {max: 3115, phase_out_from: 29736, phase_out_rate: 0.06398}
+  arbeidskorting:
+    - {from: 0,      to: 11965,  base: 0,    rate: 0.08324,  above: 0}
+    - {from: 11965,  to: 25845,  base: 996,  rate: 0.31009,  above: 11965}
+    - {from: 25845,  to: 45592,  base: 5300, rate: 0.01950,  above: 25845}
+    - {from: 45592,  to: 132920, base: 5685, rate: -0.06510, above: 45592}
+  tax_share_of_credits: 0.2266  # 8.10 / 35.75: the part of a credit that is tax, not premium
+  source: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/heffingskortingen-internationaal
+
+employer_contributions:
+  max_premium_wage: 79409       # annual maximumpremieloon
+  awf_low: 0.0274               # permanent written contract
+  awf_high: 0.0774              # flexible contract
+  aof_large_employer: 0.0763
+  wko_childcare_surcharge: 0.0050
+  whk_sector_average: 0.0152    # placeholder: the real rate is on the employer's beschikking
+  zvw_employer_levy: 0.0610
+  source: https://www.randstad.nl/werkgevers/hr-wet-en-regelgeving/werkgeverslasten-en-subsidies/sociale-zekerheid/werknemersverzekeringen
+
+special_rewards:
+  method: marginal (annual tax on regular + special minus annual tax on regular), mirrors the bijzondere-beloningen table
+  holiday_allowance: 0.08       # vakantiegeld, paid in May
+
+equity:
+  rsu: wage at vest, wage tax via special-reward method, part of SV wage up to the cap
+
+filing:
+  loonaangifte: end of the month following the period

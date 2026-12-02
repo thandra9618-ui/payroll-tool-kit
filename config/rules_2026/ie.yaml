@@ -1,0 +1,54 @@
+# Ireland payroll rules, calendar year 2026 (monthly pay frequency)
+country: IE
+currency: EUR
+tax_year: {start: 2026-01-01, end: 2026-12-31}
+
+income_tax:
+  method: cumulative            # Revenue Payroll Notification (RPN), cumulative basis
+  standard_rate: 0.20
+  higher_rate: 0.40
+  srcop_single: 44000           # standard rate cut-off point, single person
+  credits:
+    personal_single: 2000
+    employee_paye: 2000
+  emergency:                    # no PPSN / no RPN available
+    rate: 0.40
+    credits: 0
+  source: https://www.revenue.ie/en/corporate/documents/statistics/ready-reckoner.pdf  # Budget 2026: no change to bands or credits
+
+usc:
+  method: cumulative
+  exemption_threshold: 13000    # annual income at or below this is exempt
+  bands:                        # annual band ceilings and rates
+    - {up_to: 12012, rate: 0.005}
+    - {up_to: 28700, rate: 0.02}
+    - {up_to: 70044, rate: 0.03}
+    - {up_to: null, rate: 0.08}
+  emergency_rate: 0.08
+  source: https://www.gov.ie/en/department-of-finance/press-releases/tanaiste-announces-budget-2026-tax-changes-to-come-into-effect-on-1-january-2026
+
+prsi_class_a:
+  method: per_period            # not cumulative
+  weekly_exempt_up_to: 352
+  weekly_credit_band_up_to: 424 # subclass AX: tapered PRSI credit
+  weekly_max_credit: 12
+  weekly_reduced_employer_up_to: 552
+  periods:
+    - {from: 2026-01-01, to: 2026-09-30, employee: 0.042, employer: 0.1125, employer_reduced: 0.09}
+    - {from: 2026-10-01, to: 2026-12-31, employee: 0.0435, employer: 0.114, employer_reduced: 0.0915}
+  source: https://www.gov.ie/en/publication/ffa563-prsi-class-a-rates
+
+equity:
+  rsu_share_settled: {income_tax: true, usc: true, employee_prsi: true, employer_prsi: false}
+  source: https://www.revenue.ie/en/employing-people/share-schemes/employees/awards.aspx
+
+pension:
+  employee_contribution: relief for income tax only (not USC or PRSI)
+
+mobility:
+  paye_exclusion_order: Revenue may authorise the employer not to deduct Income Tax and USC for an employee working abroad; PRSI continues where an A1 keeps the employee in Irish social insurance
+  source: https://revenue.ie/en/employing-people/what-constitutes-pay/irish-employment-outside-state/index.aspx
+
+filing:
+  payroll_submission: on or before the pay date
+  payment_due: 23rd of the following month (ROS)
